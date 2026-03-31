@@ -96,3 +96,23 @@ Kita tidak menggunakan Mutex karena:
 
 2. Rust tidak mengizinkan mutable static untuk mencegah race condition dan menjaga thread safety.
 #### Reflection Subscriber-2
+1. Saya telah mencoba mengeksplorasi beberapa bagian di luar langkah tutorial, termasuk file seperti src/lib.rs.
+
+Dari eksplorasi tersebut, saya memahami bahwa:
+
+-lib.rs berfungsi sebagai entry point untuk library crate, bukan untuk executable
+
+-di dalamnya biasanya terdapat:
+    -Konfigurasi global
+    -Shared utilities seperti Result, compose_error_response
+
+-File ini membantu modularisasi kode, sehingga bagian lain (controller, service, repository) dapat menggunakan fungsi atau tipe yang sama
+
+2. Observer Pattern sangat membantu dalam menambahkan subscriber baru karena:
+-Subscriber hanya perlu mendaftarkan diri dan menyediakan endpoint untuk menerima notifikasi
+-Publisher tidak perlu mengetahui detail subscriber
+
+Jika menambah banyak instance dari main app, maka menjadi lebih kompleks, karena:
+-Setiap publisher punya daftar subscriber sendiri 
+-Tidak ada sinkronisasi antar publisher
+-Subscriber harus subscribe ke masing-masing publisher
