@@ -85,5 +85,14 @@ This is the place for you to write reflections:
 ### Mandatory (Subscriber) Reflections
 
 #### Reflection Subscriber-1
+1. Penggunaan RwLock() di tutorial ini penting karena:
+- RwLock mengizinkan multiple reader secara bersamaan
+- Hanya mengunci penuh saat ada writer
+- Lebih efisien untuk read-heavy workload
+Kita tidak menggunakan Mutex karena:
+- Mutex hanya mengizinkan 1 thread akses baik read atau write
+- Semua read akan saling blocking
+- Performa lebih rendah dibanding RwLock
 
+2. Rust tidak mengizinkan mutable static untuk mencegah race condition dan menjaga thread safety.
 #### Reflection Subscriber-2
